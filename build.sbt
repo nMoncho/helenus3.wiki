@@ -1,8 +1,8 @@
 lazy val dependencies = new {
   object Version {
-    val helenus = "0.13.0"
+    val helenus = "1.0.0"
 
-    val scala = "3.4.2"
+    val scala = "3.3.3"
 
     val cassandraUnit = "4.3.1.0"
     val ossJavaDriver = "4.18.1"

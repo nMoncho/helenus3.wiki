@@ -8,6 +8,7 @@ First we need to mark a [CqlSession](https://docs.datastax.com/en/drivers/java/l
 import net.nmoncho.helenus.*
 
 given CqlSession = cqlSession
+given Future[CqlSession] = Future.successful(cqlSession)
 ```
 
 ## Queries as Interpolated Strings
@@ -18,14 +19,14 @@ val hotel = "Rotterdam Marriott"
 // hotel: String = "Rotterdam Marriott"
 
 val hotelsByName = cql"SELECT * FROM hotels_cql WHERE name = $hotel"
-// hotelsByName: WrappedBoundStatement[Row] = net.nmoncho.helenus.api.cql.WrappedBoundStatement@4f7b63b
+// hotelsByName: WrappedBoundStatement[Row] = net.nmoncho.helenus.api.cql.WrappedBoundStatement@41d0f3a4
 
 val resultSet = hotelsByName.execute()
-// resultSet: PagingIterable[Row] = com.datastax.oss.driver.internal.core.PagingIterableWrapper@3c300184
+// resultSet: PagingIterable[Row] = com.datastax.oss.driver.internal.core.PagingIterableWrapper@692e3baf
 
 val result = resultSet.nextOption()
 // result: Option[Row] = Some(
-//   value = com.datastax.oss.driver.internal.core.cql.DefaultRow@1864ad02
+//   value = com.datastax.oss.driver.internal.core.cql.DefaultRow@1fd72db0
 // )
 ```
 
@@ -50,7 +51,7 @@ object Keyspace {
 
 val bstmt =
   cql"SELECT ${Keyspace.country}, ${Keyspace.name} FROM ${Keyspace.table} WHERE ${Keyspace.name} = $hotel"
-// bstmt: WrappedBoundStatement[Row] = net.nmoncho.helenus.api.cql.WrappedBoundStatement@2bb1fbb2
+// bstmt: WrappedBoundStatement[Row] = net.nmoncho.helenus.api.cql.WrappedBoundStatement@378cbc01
 
 // Let's take a look at the final query:
 bstmt.getPreparedStatement.getQuery
@@ -58,7 +59,7 @@ bstmt.getPreparedStatement.getQuery
 
 val hotelsByNameWithConstants = bstmt.execute().nextOption()
 // hotelsByNameWithConstants: Option[Row] = Some(
-//   value = com.datastax.oss.driver.internal.core.cql.DefaultRow@12ced691
+//   value = com.datastax.oss.driver.internal.core.cql.DefaultRow@71873487
 // )
 ```
 
@@ -72,13 +73,13 @@ We can also define interpolated queries asynchronously with the `cqlAsync` prefi
 
 ```scala
 val asyncBoundStatement = cqlAsync"SELECT * FROM hotels_cql WHERE name = $hotel"
-// asyncBoundStatement: Future[WrappedBoundStatement[Row]] = Future(Success(net.nmoncho.helenus.api.cql.WrappedBoundStatement@2e4ec96d))
+// asyncBoundStatement: Future[WrappedBoundStatement[Row]] = Future(Success(net.nmoncho.helenus.api.cql.WrappedBoundStatement@69ec9a5b))
 
 val asyncResult = for {
   query <- asyncBoundStatement
   resultSet <- query.executeAsync()
 } yield resultSet.currPage.nextOption()
-// asyncResult: Future[Option[Row]] = Future(Success(Some(com.datastax.oss.driver.internal.core.cql.DefaultRow@13ff6d1b)))
+// asyncResult: Future[Option[Row]] = Future(Success(Some(com.datastax.oss.driver.internal.core.cql.DefaultRow@4f70807b)))
 ```
 
 

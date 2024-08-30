@@ -10,6 +10,8 @@ import net.nmoncho.helenus.api.RowMapper
 import net.nmoncho.helenus.api.cql.ScalaPreparedStatement
 import net.nmoncho.helenus.docs.WikiHelper
 
+import scala.concurrent.Future
+
 implicit val ec: scala.concurrent.ExecutionContext = scala.concurrent.ExecutionContext.global
 
 val cqlSession: CqlSession = WikiHelper.cqlSession
@@ -47,6 +49,7 @@ First we need to mark a [CqlSession](https://docs.datastax.com/en/drivers/java/l
 import net.nmoncho.helenus.*
 
 given CqlSession = cqlSession
+given Future[CqlSession] = Future.successful(cqlSession)
 ```
 
 ## Queries as Interpolated Strings

@@ -12,7 +12,7 @@ This wiki covers the Scala 3 version of Helenus. For Scala 2, go [here](https://
 Include the library into you project definition:
 
 ```scala
-libraryDependencies += "net.nmoncho" %% "helenus-core" % "0.13.0"
+libraryDependencies += "net.nmoncho" %% "helenus-core" % "1.0.0"
 ```
 
 ## Motivation

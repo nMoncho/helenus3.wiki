@@ -6,7 +6,7 @@ Helenus integrates with [Pekko](https://pekko.apache.org/) through [Pekko Connec
 Include the library into you project definition:
 
 ```scala
-libraryDependencies += "net.nmoncho" %% "helenus-pekko" % "0.13.0"
+libraryDependencies += "net.nmoncho" %% "helenus-pekko" % "1.0.0"
 ```
 
 ## Setup
