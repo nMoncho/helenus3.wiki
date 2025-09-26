@@ -12,7 +12,7 @@ This wiki covers the Scala 3 version of Helenus. For Scala 2, go [here](https://
 Include the library into you project definition:
 
 ```scala
-libraryDependencies += "net.nmoncho" %% "helenus-core" % "1.0.0"
+libraryDependencies += "net.nmoncho" %% "helenus-core" % "1.1.2"
 ```
 
 ## Motivation
@@ -88,19 +88,12 @@ Statements can be executed in three ways:
 - Asynchronously
 - Reactively (e.g. Akka or Pekko Streams)
 
-### Queries and Statements, as Interpolated Statements
-To learn how to query with Helenus, see [Queries and Statements](Queries-and-Statements-Interpolated).
-And for using the asynchronous API, see [Queries and Statements (Async)](Queries-and-Statements-Interpolated-(Async)).
-
 ## Codecs
 For documentation on [TypeCodec](https://docs.datastax.com/en/drivers/java/latest/com/datastax/oss/driver/api/core/type/codec/TypeCodec.html),
 see [Codecs](TypeCodecs).
 
 ## Akka
 For Akka Streams integration, see [Akka](Akka).
-
-## Flink
-For Flink integration, see [Flink](Flink).
 
 ## Pekko
 For Pekko Streams integration, see [Pekko](Pekko).

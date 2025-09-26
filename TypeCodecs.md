@@ -99,7 +99,7 @@ parameters:
 
 ```scala
 UDTCodec.derive[Address](keyspace = "some_keyspace", name = "addr")
-// res1: UDTCodec[Address] = repl.MdocSession$MdocApp$$anon$8@34ad5f11
+// res1: UDTCodec[Address] = repl.MdocSession$MdocApp$$anon$8@44b4e08c
 ```
 
 ### UDT Field Order
